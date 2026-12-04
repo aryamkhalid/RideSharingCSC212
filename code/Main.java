@@ -1,21 +1,32 @@
-
 import java.util.Scanner;
 
 public class Main {
 
     private static final Scanner input = new Scanner(System.in);
 
-    private static final IRideSharingSystem system =
+    private static final RideSharingSystem system =
             new RideSharingSystem();
 
     public static void main(String[] args) {
 
-        // Load CSV files
-        System.out.println("Riders loaded: " +
-                system.loadRidersFromCSV("riders_100.csv"));
+        // Bonus: run with the argument "balanced" to load the rider-ID and
+        // driver-ID indexes as balanced trees (see RideSharingSystem).
+        boolean balanced = args.length > 0 && args[0].equals("balanced");
 
-        System.out.println("Drivers loaded: " +
-                system.loadDriversFromCSV("drivers_30.csv"));
+        // Load CSV files
+        if (balanced) {
+            System.out.println("Riders loaded: " +
+                    system.loadRidersFromCSVBalanced("riders_100.csv"));
+
+            System.out.println("Drivers loaded: " +
+                    system.loadDriversFromCSVBalanced("drivers_30.csv"));
+        } else {
+            System.out.println("Riders loaded: " +
+                    system.loadRidersFromCSV("riders_100.csv"));
+
+            System.out.println("Drivers loaded: " +
+                    system.loadDriversFromCSV("drivers_30.csv"));
+        }
 
         System.out.println("Rides loaded: " +
                 system.loadRidesFromCSV("rides_40.csv"));
