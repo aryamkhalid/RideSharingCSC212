@@ -3,19 +3,12 @@ import java.io.FileReader;
 import java.io.IOException;
 
 /**
- * The Ride-Sharing System (Phase 2).
+ * Ride-Sharing System (Phase 2).
+ * Uses nine BST indexes and nested BSTs for duplicate keys.
+ * All indexes store references to the same objects.
  *
- * All data is stored in the nine BST indexes of the assignment (Section 2.3),
- * plus the schedule BST of every person and the participant BST of every
- * shared ride. A BST can hold each key only once, so a field that several
- * objects may share (a name, a city, a vehicle type, a pickup location, a
- * pickup date/time) is indexed by a BST whose data are inner BSTs keyed by ID.
- *
- * The indexes only hold references to the same objects, never copies. This
- * class never prints anything; every result is returned.
- *
- * Notation: n riders, m drivers, r rides, h the height of a tree and k the
- * number of results.
+ * n: riders, m: drivers, r: rides,
+ * h: tree height, k: number of results.
  */
 public class RideSharingSystem implements IRideSharingSystem {
 
