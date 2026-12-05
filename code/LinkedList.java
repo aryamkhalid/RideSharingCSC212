@@ -2,8 +2,6 @@
  * Singly linked list in the style used in the course (current pointer).
  * Besides the usual operations, it keeps a tail pointer (O(1) append) and a
  * previous pointer (O(1) removal of the current node).
- * NOTE: if your course version differs, keep these method names so the rest
- * of the team's code keeps working.
  * @param <T> the type of the elements
  */
 public class LinkedList<T> {
